@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+
+<title>Pancreas.World | Coming Soon</title>
+
+<meta name="description" content="Whatever your pancreatic diagnosis, condition or experience, you belong here. Pancreas.World brings together education, information, resources and support for the entire pancreatic community.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --background: #090817;
+  --purple: #a78bfa;
+  --pink: #ed91cf;
+  --cyan: #66d9ff;
+  --white: #f7f3ff;
+  --muted: #aaa5c2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behaviour: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 35%, #252052 0%, transparent 48%),
+    radial-gradient(ellipse at 90% 85%, #25133e 0%, transparent 40%),
+    var(--background);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    radial-gradient(#ffffff 0.6px, transparent 0.6px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 24px 24px;
+}
+
+header {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #8d66dc, #3a83c9);
+  box-shadow: 0 0 25px #8065e955;
+}
+
+.brand-mark svg {
+  width: 27px;
+  height: 27px;
+}
+
+.brand-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -.7px;
+}
+
+.brand-name span {
+  color: var(--cyan);
+}
+
+.header-label {
+  color: #c7c0e3;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid #ffffff20;
+  padding: 9px 14px;
+  border-radius: 30px;
+  background: #ffffff08;
+}
+
+main {
+  width: 100%;
+  max-width: 1050px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 55px 0 65px;
+}
+
+.visual {
+  position: relative;
+  width: min(100%, 540px);
+  height: 275px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+}
+
+.visual::before,
+.visual::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #8f82e52c;
+  border-radius: 50%;
+  width: 360px;
+  height: 160px;
+  transform: rotate(-20deg);
+  box-shadow: 0 0 35px #7165d018;
+}
+
+.visual::after {
+  width: 420px;
+  height: 195px;
+  transform: rotate(25deg);
+  border-color: #61d8ff24;
+}
+
+.orbit {
+  position: absolute;
+  width: 440px;
+  height: 200px;
+  border: 1px solid #9b8cff20;
+  border-radius: 50%;
+  transform: rotate(75deg);
+}
+
+.organ {
+  position: relative;
+  z-index: 2;
+  width: 310px;
+  max-width: 85%;
+  filter:
+    drop-shadow(0 0 12px #e88bdc88)
+    drop-shadow(0 0 30px #9c70ff66);
+  animation: float 6s ease-in-out infinite;
+}
+
+.scan {
+  position: absolute;
+  z-index: 3;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  top: 18%;
+  background: linear-gradient(90deg, transparent, #63e5ff, #d4a5ff, transparent);
+  box-shadow: 0 0 14px #63e5ff, 0 0 30px #63e5ff88;
+  opacity: .8;
+  animation: scan 5s ease-in-out infinite alternate;
+}
+
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.dot.one { top: 24%; left: 15%; }
+.dot.two { top: 70%; right: 16%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+.dot.three { bottom: 15%; left: 30%; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 23px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+}
+
+.eyebrow::after {
+  transform: rotate(180deg);
+}
+
+h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(43px, 7vw, 76px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -3px;
+  margin-bottom: 23px;
+}
+
+h1 span {
+  display: block;
+  background: linear-gradient(100deg, #c6a5ff, #75dfff 55%, #ed9ad8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro {
+  max-width: 760px;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.8;
+  color: #c7c2db;
+  padding: 0 12px;
+}
+
+.intro strong {
+  color: white;
+  font-weight: 600;
+}
+
+.divider {
+  width: 65px;
+  height: 2px;
+  margin: 32px auto;
+  background: linear-gradient(90deg, var(--purple), var(--cyan), var(--pink));
+  border-radius: 5px;
+  box-shadow: 0 0 12px #8f80ff88;
+}
+
+.coming {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 21px;
+  border: 1px solid #a58cf34d;
+  background: linear-gradient(110deg, #8c70e51b, #4abfe91b);
+  border-radius: 50px;
+  color: #e5dcff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 0 35px #8065e51a;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #70e9c3;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #70e9c3;
+  animation: pulse 2s infinite;
+}
+
+footer {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ffffff12;
+  padding: 22px 0 5px;
+  color: #827d9d;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+footer strong {
+  color: #b8a9e7;
+  font-weight: 600;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-11px) rotate(2deg); }
+}
+
+@keyframes scan {
+  from { top: 15%; opacity: .2; }
+  to { top: 85%; opacity: .9; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.75); }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 22px 18px 18px; }
+  .header-label { font-size: 9px; letter-spacing: 1px; padding: 8px 10px; }
+  .brand-name { font-size: 18px; }
+  .brand-mark { width: 37px; height: 37px; }
+  main { padding: 45px 0 55px; }
+  .visual { height: 220px; margin-bottom: 12px; }
+  .visual::before { width: 270px; height: 125px; }
+  .visual::after { width: 315px; height: 150px; }
+  .orbit { width: 320px; height: 155px; }
+  .organ { width: 250px; }
+  h1 { letter-spacing: -2px; }
+  .intro { line-height: 1.7; }
+  footer { flex-direction: column; gap: 9px; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behaviour: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M5 18C8 10 13 10 17 13C20 15 23 12 27 14C30 16 26 21 22 21C17 20 15 25 10 24C6 24 3 22 5 18Z" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 18C13 17 17 18 22 16" stroke="#9DEBFF" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-name">Pancreas<span>.World</span></div>
+  </div>
+  <div class="header-label">A world of understanding</div>
+</header>
+
+<main>
+
+  <div class="visual" aria-hidden="true">
+    <div class="orbit"></div>
+    <div class="scan"></div>
+    <div class="dot one"></div>
+    <div class="dot two"></div>
+    <div class="dot three"></div>
+
+    <svg class="organ" viewBox="0 0 500 260" fill="none">
+      <defs>
+        <linearGradient id="pancreas" x1="40" y1="60" x2="450" y2="210" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#E7A1D9"/>
+          <stop offset=".48" stop-color="#B87CEB"/>
+          <stop offset="1" stop-color="#67C9F0"/>
+        </linearGradient>
+        <linearGradient id="duct" x1="90" y1="160" x2="420" y2="90" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FFE1F6"/>
+          <stop offset="1" stop-color="#76E8FF"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+      </defs>
+
+      <path d="M64 133C79 103 119 91 153 100C185 80 215 92 244 105C278 118 306 104 333 96C367 87 403 98 422 119C442 142 420 165 394 173C365 181 345 162 316 173C283 185 259 208 220 198C187 190 167 176 137 184C101 193 71 173 64 153C61 146 61 140 64 133Z" fill="url(#pancreas)" opacity=".28" filter="url(#glow)"/>
+
+      <path d="M64 133C79 103 119 91 153 100C185 80 215 92 244 105C278 118 306 104 333 96C367 87 403 98 422 119C442 142 420 165 394 173C365 181 345 162 316 173C283 185 259 208 220 198C187 190 167 176 137 184C101 193 71 173 64 153C61 146 61 140 64 133Z" fill="url(#pancreas)" stroke="#EBC2FF" stroke-width="3"/>
+
+      <path d="M87 143C125 137 155 145 189 146C223 147 245 128 276 132C311 136 339 139 371 127C389 120 402 124 413 132" stroke="url(#duct)" stroke-width="7" stroke-linecap="round"/>
+
+      <path d="M155 143C163 128 166 116 174 106M222 145C226 161 232 176 246 187M300 136C303 119 311 108 321 100M365 130C372 144 378 153 390 158" stroke="#E9C5FF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+
+      <circle cx="174" cy="106" r="5" fill="#D7F7FF"/>
+      <circle cx="246" cy="187" r="5" fill="#D7F7FF"/>
+      <circle cx="321" cy="100" r="5" fill="#D7F7FF"/>
+      <circle cx="390" cy="158" r="5" fill="#D7F7FF"/>
+    </svg>
+  </div>
+
+  <div class="eyebrow">Something important is coming</div>
+
+  <h1>
+    A world of pancreatic
+    <span>understanding.</span>
+  </h1>
+
+  <p class="intro">
+    <strong>Whatever your pancreatic diagnosis, condition or experience, you belong here.</strong>
+    Pancreas.World brings together education, information, resources and support for the entire pancreatic community.
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="coming">
+    <span class="status-dot"></span>
+    Our world is taking shape — coming soon
+  </div>
+
+</main>
+
+<footer>
+  <div>© 2026 <strong>Pancreas.World</strong></div>
+  <div>Education · Information · Resources · Support</div>
+</footer>
+
+</div>
+</body>
+</html>
