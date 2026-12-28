@@ -1,27 +1,190 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090817">
-<meta name="description" content="Education, information, resources and support for the entire pancreatic community.">
-<title>Pancreas.World — Coming Soon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Pancreas.World — education, information, resources and support for the entire pancreatic community.">
+<title>Pancreas.World — A world of pancreatic understanding</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg:#090817;
+  --purple:#a77bff;
+  --pink:#f18bdc;
+  --cyan:#79eaff;
+  --muted:#aaa8c3;
+}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behaviour:smooth}
+body{
+  margin:0;min-height:100vh;
+  font-family:'DM Sans',sans-serif;color:#f8f5ff;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(91,48,150,.22),transparent 48%),
+    radial-gradient(ellipse at 15% 85%,rgba(44,70,145,.12),transparent 40%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  opacity:.25;
+  background-image:radial-gradient(#b8a7ff 0.7px,transparent .7px);
+  background-size:49px 49px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.page{
+  position:relative;z-index:1;min-height:100vh;
+  display:flex;flex-direction:column;
+  width:min(1160px,100% - 48px);margin:auto;
+}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:30px 0;
+}
+.brand{
+  font-family:'Manrope',sans-serif;font-size:21px;
+  font-weight:800;letter-spacing:-1px;color:white;
+  text-decoration:none;
+}
+.brand span{color:var(--cyan)}
+.status{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:#c6b9e9;border:1px solid #493568;
+  background:#17102a;padding:10px 15px;border-radius:30px;
+}
+main{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:35px 0 70px;
+}
+.eyebrow{
+  color:var(--cyan);font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:22px;
+}
+h1{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(38px,7vw,76px);
+  line-height:1.08;letter-spacing:-3.5px;
+  margin:0;max-width:850px;font-weight:800;
+}
+h1 span{
+  background:linear-gradient(100deg,#f3a4e5,#a88aff 55%,#78eaff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.art{
+  width:min(650px,100%);margin:22px auto 18px;
+  position:relative;
+}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.glow{
+  filter:drop-shadow(0 0 17px #d56bea)
+         drop-shadow(0 0 45px #7744c9);
+}
+.scan{
+  animation:scan 5s ease-in-out infinite alternate;
+}
+@keyframes scan{
+  from{transform:translateY(-75px);opacity:.12}
+  to{transform:translateY(75px);opacity:.8}
+}
+.intro{
+  max-width:690px;color:#c5c0d8;
+  font-size:clamp(15px,2vw,18px);line-height:1.8;
+  margin:14px auto 0;
+}
+.intro strong{color:#fff;font-weight:600}
+.divider{
+  width:70px;height:2px;margin:32px auto;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  border-radius:5px;box-shadow:0 0 15px #b67cff;
+}
+.message{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(17px,2.5vw,23px);
+  line-height:1.6;font-weight:600;
+  max-width:790px;margin:0 auto;
+}
+.message span{color:#d9a4ff}
+footer{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:24px 0 30px;
+  border-top:1px solid rgba(190,165,255,.13);
+  color:#89849f;font-size:12px;
+}
+footer a{color:#aaa4c6;text-decoration:none}
+footer a:hover{color:var(--cyan)}
+@media(max-width:600px){
+  .page{width:calc(100% - 36px)}
+  header{padding:23px 0}
+  .brand{font-size:19px}
+  .status{font-size:9px;letter-spacing:1px;padding:8px 10px}
+  main{padding:38px 0 55px}
+  h1{letter-spacing:-1.8px}
+  .art{margin:28px auto 18px}
+  .intro{line-height:1.7}
+  footer{flex-direction:column;text-align:center;padding-bottom:24px}
+}
+</style>
 </head>
 <body>
-<header><a class="brand" href="/"><span class="mark">P<span>·</span></span>Pancreas<span class="cyan">.</span>World</a><span class="status">● A new community hub is taking shape</span></header>
+<div class="page">
+<header>
+  <a class="brand" href="#">Pancreas<span>.</span>World</a>
+  <div class="status">A new world is taking shape</div>
+</header>
+
 <main>
-<div class="art" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div>
-<svg viewBox="0 0 620 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#f5a0c7"/><stop offset=".5" stop-color="#b85baf"/><stop offset="1" stop-color="#536ee4"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<path d="M72 189C104 144 153 137 203 151s75-9 123-28c64-26 125-14 160 22 24 24 48 28 68 18s35 1 27 22c-9 26-37 35-65 28-36-9-61 18-97 33-53 23-100 14-141-1s-71 2-114 12c-45 11-84-10-98-35-7-12-5-23 6-33Z" fill="url(#g)" stroke="#f4b9e2" stroke-width="3" filter="url(#glow)"/>
-<path d="M105 207c71-8 107-2 162-11s99-39 156-32c38 4 63 21 104 24" fill="none" stroke="#9cf4ff" stroke-width="7" stroke-linecap="round"/>
-<path d="M270 196c14-20 16-38 8-55m70 38c11-20 10-35 2-51m62 38c11-18 13-34 7-47" fill="none" stroke="#c4fbff" stroke-width="3"/>
-</svg><div class="caption">CONNECTING THE PANCREATIC COMMUNITY</div></div>
-<section><p class="eyebrow">A world of understanding. A place to belong.</p>
-<h1>Something important<br><em>is taking shape.</em></h1>
-<p class="intro">Whatever your pancreatic diagnosis, condition or experience, you belong here. Pancreas.World brings together education, information, resources and support for the entire pancreatic community.</p>
-<div class="coming"><i></i>COMING SOON</div><p class="small">Built around people. Connected by understanding.</p></section>
+  <div class="eyebrow">A world of pancreatic understanding</div>
+  <h1>You're not alone<br>in the <span>pancreatic world.</span></h1>
+
+  <div class="art" aria-label="Original illuminated pancreatic illustration">
+    <svg viewBox="0 0 700 330" role="img">
+      <defs>
+        <linearGradient id="organ" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f4a0dc"/>
+          <stop offset=".48" stop-color="#bd72d8"/>
+          <stop offset="1" stop-color="#6266df"/>
+        </linearGradient>
+        <linearGradient id="duct" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#a2faff"/>
+          <stop offset="1" stop-color="#66d9ff"/>
+        </linearGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+        <clipPath id="shape">
+          <path d="M77 161 C91 115 143 84 204 95 C266 105 287 129 345 112 C408 94 445 48 511 59 C571 69 584 115 631 123 C661 128 674 148 656 174 C640 197 603 202 566 190 C521 176 487 210 432 230 C362 254 311 215 255 216 C195 218 153 254 110 221 C76 198 65 184 77 161Z"/>
+        </clipPath>
+      </defs>
+      <path d="M77 161 C91 115 143 84 204 95 C266 105 287 129 345 112 C408 94 445 48 511 59 C571 69 584 115 631 123 C661 128 674 148 656 174 C640 197 603 202 566 190 C521 176 487 210 432 230 C362 254 311 215 255 216 C195 218 153 254 110 221 C76 198 65 184 77 161Z" fill="#d46ee9" opacity=".5" filter="url(#blur)"/>
+      <path class="glow" d="M77 161 C91 115 143 84 204 95 C266 105 287 129 345 112 C408 94 445 48 511 59 C571 69 584 115 631 123 C661 128 674 148 656 174 C640 197 603 202 566 190 C521 176 487 210 432 230 C362 254 311 215 255 216 C195 218 153 254 110 221 C76 198 65 184 77 161Z" fill="url(#organ)" stroke="#f5a8e8" stroke-width="3"/>
+      <g clip-path="url(#shape)" fill="none" stroke="url(#duct)" stroke-linecap="round">
+        <path d="M112 173 C220 166 298 178 377 146 S508 112 620 148" stroke-width="8"/>
+        <path d="M302 171 C322 145 328 120 317 98 M400 141 C419 114 419 91 405 69 M503 125 C520 101 521 81 513 59" stroke-width="4"/>
+      </g>
+      <path class="scan" d="M78 165 L660 165" stroke="#d5ffff" stroke-width="2" opacity=".5" filter="url(#blur)"/>
+    </svg>
+  </div>
+
+  <p class="intro">
+    A new community hub is taking shape — built to bring the pancreatic world closer together.
+  </p>
+  <div class="divider"></div>
+  <p class="message">
+    Whatever your pancreatic diagnosis, condition or experience,
+    <span>you belong here.</span>
+    Pancreas.World brings together education, information, resources and support for the entire pancreatic community.
+  </p>
 </main>
-<footer><span>© 2026 Pancreas.World</span><span>Education <b>·</b> Information <b>·</b> Support</span></footer>
-</body></html>
+
+<footer>
+  <span>© 2026 Pancreas.World</span>
+  <span>Education · Information · Resources · Support</span>
+  <a href="https://pancreax.com">Discover PancreaX</a>
+</footer>
+</div>
+</body>
+</html>
