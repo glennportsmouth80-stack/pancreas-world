@@ -45,10 +45,10 @@
     .intro { max-width:610px; margin:0; color:#e5def1; font-size:clamp(17px,1.55vw,23px); line-height:1.48; font-weight:400; }
     .signup { display:flex; align-items:center; gap:10px; width:min(100%,665px); margin-top:25px; padding:6px 7px 6px 20px; border:1.5px solid #a94dff; border-radius:999px; background:rgba(17,8,48,.65); box-shadow:0 0 22px #9b39ff20,inset 0 0 16px #9b39ff12; }
     .mail { flex:0 0 auto; width:25px; height:25px; color:#f7dfff; }
-    .signup input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:white; font:500 16px "DM Sans",Arial,sans-serif; padding:12px 2px; }
-    .signup input::placeholder { color:#d7cde9; opacity:1; }
-    .signup button { flex:0 0 auto; border:0; border-radius:999px; padding:15px 25px; color:#17072d; background:linear-gradient(105deg,#d84bdb,#ff8d9e); font:800 17px "DM Sans",Arial,sans-serif; cursor:pointer; box-shadow:0 0 22px #ef5cc955; }
-    .signup button:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .signup { text-decoration:none; color:white; }
+    .signup-prompt { flex:1; min-width:0; font-size:15px; font-weight:600; padding:12px 2px; }
+    .signup-button { flex:0 0 auto; border-radius:999px; padding:15px 25px; color:#17072d; background:linear-gradient(105deg,#d84bdb,#ff8d9e); font:800 15px "DM Sans",Arial,sans-serif; text-align:center; box-shadow:0 0 22px #ef5cc955; }
+    .signup:hover .signup-button { filter:brightness(1.08); transform:translateY(-1px); }
     .form-note { min-height:20px; margin:9px 0 0 20px; color:#d9c9ef; font-size:13px; }
     .pillars { display:grid; grid-template-columns:repeat(4,1fr); max-width:690px; margin-top:38px; }
     .pillar { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:9px; padding:0 12px; color:#fff; font-size:clamp(13px,1.22vw,18px); line-height:1.18; font-weight:600; }
@@ -83,8 +83,8 @@
       h1 { font-size:clamp(45px,12vw,67px); }
       .intro { font-size:16px; line-height:1.5; }
       .signup { margin-top:20px; padding-left:13px; gap:6px; }
-      .signup input { font-size:13px; }
-      .signup button { padding:13px 15px; font-size:13px; }
+      .signup-prompt { font-size:12px; }
+      .signup-button { padding:13px 15px; font-size:11px; }
       .pillars { margin-top:28px; }
       .pillar { padding:0 5px; gap:7px; font-size:11px; }
       .pillar svg { width:35px; height:35px; }
@@ -114,14 +114,12 @@
       <div class="eyebrow">A GLOBAL PANCREATIC PLATFORM</div>
       <h1>COMING <span>SOON</span></h1>
       <p class="intro">A new community hub is taking shape — bringing the pancreatic world closer together through trusted information, real support, useful tools and the PancreaX app.</p>
-      <form class="signup" name="updates" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="updates">
-        <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
+      <a class="signup" href="https://24943021.sibforms.com/serve/MUIFAAFcAYM2BgtSPl8qluksHPXlSaB8dCka5J46SBZ4TjzFMPcZk5WGcGdHvmll3WXdvFx6Z36zjpCKH7msMQSul7fnNr5cxzPXFbWz6SBW5IFXZ9Nhr9Jf9aCqWfFYYIR-oNR-ogFDQjLEZI5OeWD0XYNOJ-GBZZ56LS4kRpYQDFSCHSWO0UduS_ZkSJbh7Yc00sYNGS2ZZOoRQg==" target="_blank" rel="noopener noreferrer" aria-label="Join the Pancreas.World early access list">
         <svg class="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-        <input type="email" name="email" placeholder="Enter your email for updates..." aria-label="Your email address" required>
-        <button type="submit">♟&nbsp; Notify Me</button>
-      </form>
-      <p class="form-note" id="form-note" aria-live="polite">Be among the first to hear when we launch.</p>
+        <span class="signup-prompt">Get launch news and early access</span>
+        <span class="signup-button">JOIN THE EARLY ACCESS LIST</span>
+      </a>
+      <p class="form-note">Be among the first to hear when we launch.</p>
       <div class="pillars" id="community">
         <div class="pillar"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><path d="M7 12c10-4 18-2 25 5v38C24 48 16 46 7 50V12Zm50 0c-10-4-18-2-25 5v38c8-7 16-9 25-5V12Z"/><path d="M14 22c5-1 9 0 13 3M14 30c5-1 9 0 13 3m10-8c4-3 8-4 13-3m-13 11c4-3 8-4 13-3"/></svg><span>Trusted<br>Information</span></div>
         <div class="pillar"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="20" r="10"/><circle cx="13" cy="25" r="7"/><circle cx="51" cy="25" r="7"/><path d="M14 53c0-11 7-18 18-18s18 7 18 18M2 49c0-8 4-13 11-14m49 14c0-8-4-13-11-14"/></svg><span>Real<br>Community</span></div>
@@ -139,20 +137,7 @@
   <footer><span>© 2026 Pancreas.World</span><span>Education · Information · Resources · Support</span><a href="https://pancreax.com">Discover PancreaX</a></footer>
 </div>
 <script>
-  const form = document.querySelector('.signup');
-  const note = document.querySelector('#form-note');
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    note.textContent = 'Submitting…';
-    try {
-      const response = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
-      if (!response.ok) throw new Error('Submission failed');
-      form.innerHTML = '<strong style="padding:14px;color:#fff">Thank you — you’re on the list.</strong>';
-      note.textContent = 'We’ll be in touch when Pancreas.World is ready.';
-    } catch (_) {
-      note.textContent = 'The signup service is not active yet. Please check back soon.';
-    }
-  });
+  // The early-access CTA opens the Brevo-hosted signup form.
 </script>
 </body>
 </html>
